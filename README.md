@@ -1,606 +1,73 @@
-# 📋 Project Management Application
+# Task Manager
 
-A full-stack collaborative project management application inspired by **Trello and Asana**, designed to help users organize projects, manage tasks, track progress, and collaborate with other team members.
+Task Manager is a shared project board with drag-and-drop tasks, comments and live notifications.
 
-The application provides a centralized workspace where users can create projects, manage Kanban boards, organize tasks, and communicate through task comments.
+[Live site](https://abdurrah0006.github.io/task-manager/) · [Render API health](https://task-manager-api-as3r.onrender.com/api/health) · [Case study](https://abdurrah0006.github.io/#/projects/task-manager)
 
-Built using **Node.js, Express.js, MongoDB, HTML, CSS, and JavaScript**, with JWT authentication and Socket.IO for real-time collaboration.
+![Task Manager preview](screenshots/cover.webp)
 
-### 📊 Dashboard
+## What it does
 
-![Dashboard](image/Dashboard.png)
+A board groups tasks by status. A teammate can move a task, discuss it and see other team members’ changes arrive.
 
----
-
-## ✨ Features
-
-### 🔐 Authentication System
-
-- User registration
-- User login
-- JWT-based authentication
-- Password hashing using bcrypt
-- Protected API routes
-- Token-based session authentication
-- Current user profile retrieval
-- Logout functionality (frontend)
-
-### 📊 Dashboard
-
-- Personalized user dashboard
-- View all accessible projects
-- Create new projects
-- Open existing projects
-- Delete projects
-- Project ownership
-- Project membership foundation
-
-### 📁 Project Management
-
-- Create projects
-- View all user projects
-- Delete projects
-- Project ownership system
-- Project members
-- Default project columns
-- User-specific project access foundation
-
-### 📌 Kanban Task Board
-
-- Three default task columns:
-  - To Do
-  - In Progress
-  - Done
-- Create tasks
-- Display tasks by project
-- Update task status
-- Move tasks between columns through API
-- Delete tasks
-- Project-based task organization
-
-### 📝 Task Cards
-
-Each task supports:
-
-- Task title
-- Task description
-- Task status
-- Associated project
-- Assigned user field
-- Creation timestamp
-- Last updated timestamp
-
-### 💬 Task Comments
-
-- Add comments to tasks
-- View task comments
-- Associate comments with users
-- Associate comments with tasks
-- Display commenter information
-- Comment timestamps
-- Chronological comment history
-
-### 🔔 Notifications
-
-- In-app notification system
-- Notification storage in MongoDB
-- Task creation notifications
-- Comment notifications
-- User-specific notification delivery
-- Read/unread notification status
-- Real-time notification delivery through Socket.IO
-
-### ⚡ Real-Time Collaboration
-
-- Socket.IO integration
-- WebSocket-based communication
-- Project-based socket rooms
-- User-specific socket rooms
-- Real-time task creation events
-- Real-time task update events
-- Real-time task deletion events
-- Live comment events
-- Instant notification events
-- Automatic board synchronization without manual page refresh
-
-### 📱 Responsive Design
-
-- Responsive layouts
-- Mobile-friendly interface
-- Tablet support
-- Desktop layouts
-- Flexible dashboard layout
-- Responsive Kanban board
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- Fetch API
-- Local Storage
-- Socket.IO Client
-
-### Backend
-
-- Node.js
-- Express.js
-- REST API
-- MongoDB
-- Mongoose
-- JWT Authentication
-- bcryptjs
-- dotenv
-- CORS
-- Socket.IO
-
-### Database
-
-**MongoDB** is used as the primary database, with Mongoose for schema definition, validation, and database operations.
-
-Collections:
-
-- Users
-- Projects
-- Tasks
+- Project boards
+- Drag-and-drop tasks
 - Comments
 - Notifications
+- Live updates
 
-### Real-Time Communication
+## Technology
 
-**Socket.IO**
+`React` · `Vite` · `Express` · `Node.js` · `MongoDB` · `Socket.IO`
 
-Used to establish real-time communication between connected users through project-specific and user-specific rooms.
+React handles the board and task controls. Express persists changes in MongoDB and Socket.IO delivers updates to connected teammates.
 
----
+## Run locally
 
-## 📂 Project Structure
+Use Node.js 24 and npm. From the repository root, run
 
-```text
-project-management-app/
-│
-├── backend/
-│   │
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── projectController.js
-│   │   ├── taskController.js
-│   │   └── commentController.js
-│   │
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Project.js
-│   │   ├── Task.js
-│   │   ├── Comment.js
-│   │   └── Notification.js
-│   │
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── projectRoutes.js
-│   │   ├── taskRoutes.js
-│   │   └── commentRoutes.js
-│   │
-│   ├── sockets/
-│   │   └── socket.js
-│   │
-│   ├── utils/
-│   │   ├── generateToken.js
-│   │   └── createNotification.js
-│   │
-│   ├── .env
-│   ├── .gitignore
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
-│   │
-│   ├── css/
-│   │   └── styles.css
-│   │
-│   ├── js/
-│   │   ├── api.js
-│   │   ├── auth.js
-│   │   ├── dashboard.js
-│   │   ├── project.js
-│   │   └── socket.js
-│   │
-│   ├── pages/
-│   │   ├── login.html
-│   │   ├── register.html
-│   │   ├── dashboard.html
-│   │   └── project.html
-│   │
-│   └── index.html
-│
-└── README.md
-```
-
----
-
-## 📄 Application Pages
-
-| Page | Purpose |
-|---|---|
-| Home | Welcome page and application introduction |
-| Login | User authentication |
-| Register | New user registration |
-| Dashboard | View and manage projects |
-| Project Board | Manage project tasks through Kanban columns |
-
----
-
-## 🧭 Application Flow
-
-The application follows a straightforward workflow, allowing users to move from authentication to project management and collaboration.
-
-```text
-Welcome Page
-     ↓
-Login / Register
-     ↓
-User Dashboard
-     ↓
-Create / Select Project
-     ↓
-Project Board
-     ↓
-Create Task Cards
-     ↓
-Move Tasks Between Columns
-     ↓
-Task Details & Comments
-     ↓
-Notifications & Real-Time Updates
-```
-
-The main goal is to provide:
-
-> Secure Authentication → Project Organization → Task Management → Team Collaboration → Real-Time Synchronization.
-
----
-
-## 🔌 API Structure
-
-The backend follows a RESTful API architecture.
-
-### Authentication Routes
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Authenticate user |
-| GET | `/api/auth/me` | Get current user |
-
-### Project Routes
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/projects` | Create project |
-| GET | `/api/projects` | Get user projects |
-| DELETE | `/api/projects/:id` | Delete project |
-
-### Task Routes
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/tasks` | Create task |
-| GET | `/api/tasks/:projectId` | Get project tasks |
-| PUT | `/api/tasks/:id` | Update task status |
-| DELETE | `/api/tasks/:id` | Delete task |
-
-### Comment Routes
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/comments` | Add task comment |
-| GET | `/api/comments/:taskId` | Get task comments |
-
-### Socket.IO Events
-
-| Event | Purpose |
-|---|---|
-| `joinProject` | Join a project room |
-| `joinUser` | Join a user-specific room |
-| `taskCreated` | Broadcast new task |
-| `taskUpdated` | Broadcast task changes |
-| `taskDeleted` | Broadcast task deletion |
-| `commentAdded` | Broadcast new comment |
-| `notification` | Deliver notifications |
-
----
-
-## 📊 Current Project Status
-
-### Backend
-
-- [x] Node.js setup
-- [x] Express server configuration
-- [x] MongoDB connection
-- [x] Mongoose models
-- [x] User registration
-- [x] User login
-- [x] Password hashing
-- [x] JWT authentication
-- [x] Authentication middleware
-- [x] Protected API routes
-- [x] Project CRUD foundation
-- [x] Task creation and retrieval
-- [x] Task status updates
-- [x] Task deletion
-- [x] Comment system
-- [x] Socket.IO server setup
-- [x] Project-based socket rooms
-- [x] Notification model
-- [x] Notification creation helper
-
-### Frontend
-
-- [x] HTML structure
-- [x] CSS styling foundation
-- [x] JavaScript functionality
-- [x] Welcome page
-- [x] Login page
-- [x] Registration page
-- [x] Dashboard
-- [x] Project listing
-- [x] Project creation
-- [x] Kanban board layout
-- [x] Task creation
-- [x] Task display
-- [x] API integration foundation
-- [x] Socket.IO client setup foundation
-
-### Remaining Improvements
-
-- [ ] Complete end-to-end frontend authentication testing
-- [ ] Add frontend logout and session handling
-- [ ] Implement task editing
-- [ ] Add task details modal
-- [ ] Integrate comments into task UI
-- [ ] Build a notification dropdown/panel
-- [ ] Add notification read/unread functionality
-- [ ] Complete live UI synchronization
-- [ ] Add drag-and-drop task management
-- [ ] Implement project member invitations
-- [ ] Add task assignment interface
-- [ ] Improve form validation and error handling
-- [ ] Improve responsive UI
-- [ ] Add loading and empty states
-- [ ] Perform security and authorization testing
-
----
-
-## 🔮 Future Development
-
-The application is designed to evolve into a more complete collaborative project management platform.
-
-### Project Collaboration
-
-Future improvements may include:
-
-- Invite members to projects
-- Remove project members
-- Assign tasks to team members
-- Display project members
-- Track individual task contributions
-- Project activity history
-
-### Advanced Task Management
-
-- Drag-and-drop Kanban cards
-- Task priorities (Low, Medium, High)
-- Due dates and deadlines
-- Task editing
-- Task labels and categories
-- Task filtering and searching
-- Task activity history
-- Subtasks and checklists
-
-### Advanced Notifications
-
-- Notification dropdown
-- Mark notifications as read
-- Mark all notifications as read
-- Notifications for task assignments
-- Notifications for comments
-- Notifications for project invitations
-
-### Dashboard Analytics
-
-- Total projects
-- Total tasks
-- Completed tasks
-- Pending tasks
-- In-progress tasks
-- Task completion percentage
-- Project activity overview
-
-### Security Improvements
-
-- Stronger input validation
-- Role-based authorization
-- Project membership verification
-- Secure socket authentication
-- Rate limiting
-- Improved token and session handling
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- MongoDB (local installation or MongoDB Atlas)
-- Git
-
-### Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Navigate to the Project
-
-```bash
-cd project-management-app
-```
-
-### Backend Setup
-
-```bash
-cd backend
-npm install
-```
-
-### Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-```env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://127.0.0.1:5500
-```
-
-### Start Backend Server
-
-```bash
+```sh
+cd "frontend"
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
-The backend API will run at:
+Open the address printed by Vite. Run `npm run build` to produce a production build.
 
-```text
-http://localhost:5000
+## API setup
+
+In a separate terminal, install the server with Node.js 24 and create a local configuration file.
+
+```sh
+cd "backend"
+npm ci --legacy-peer-deps
+cp .env.example .env
+# Configure the values before starting the API
+npm start
 ```
 
-### Frontend Setup
+Set MONGO_URI to a development database. Use a unique JWT_SECRET and set CLIENT_URL to your frontend origin. The local frontend expects the API on port 5000.
 
-Open the frontend using VS Code Live Server or another static development server.
+## Hosting
 
-For example:
+GitHub Actions builds the frontend with the public `API_ORIGIN` repository variable set to [https://task-manager-api-as3r.onrender.com](https://task-manager-api-as3r.onrender.com/api/health). Render serves the API from `backend`. The allowed Pages origin is `https://abdurrah0006.github.io`. Server credentials belong in Render environment settings.
 
-```text
-http://127.0.0.1:5500
-```
+Render’s free service sleeps after 15 minutes without traffic. Allow about a minute for the first request. The frontend shows a connection message with a retry option.
 
-Make sure the frontend origin matches `CLIENT_URL` in your backend environment configuration.
+The hosted portfolio demo uses a temporary MongoDB instance. Use fictional data only. Records and local uploads can disappear when the service sleeps, restarts or redeploys. For persistent records configure MONGO_URI and a unique JWT_SECRET, use npm start and provide external storage for uploads. The render.yaml blueprint describes this persistent-database option.
 
----
+## Implementation notes
 
-## 📸 Screenshots
+An incoming event and a local drag can affect the same card. Persistent task IDs keep the board tied to the correct record.
 
-Add your application screenshots here after completing the UI.
+I learned to separate the visual response to a drag from the saved state other people will see.
 
+## More screenshots
 
+![Task Manager view 2](screenshots/view-1.webp)
 
-### 🔐 Login
+![Task Manager view 3](screenshots/view-2.webp)
 
-![Login Page](image/Login.png)
+## Deployment
 
-### 🔐 Register
-
-![Register Page](image/Register.png)
-
-### 📌 Task Board
-
-![Task Board](image/Tasks.png)
-
-### 👤 Profile
-
-![Profile](image/Profile.png)
-
-### 🔔 Notifications
-
-![Notifications](image/Notifications.png)
-
----
-
-## 🎯 Project Goals
-
-The application is designed to provide a simple but effective workspace for individuals and teams.
-
-The main goals are:
-
-- Simplify project organization
-- Improve task management
-- Track project progress
-- Encourage team collaboration
-- Provide a centralized task management system
-- Enable real-time communication
-- Reduce manual project updates
-- Create an intuitive Kanban workflow
-- Provide a scalable foundation for future features
-
----
-
-## 🧠 What I Learned
-
-Through this project, I aim to strengthen my understanding of:
-
-- Building RESTful APIs with Express.js
-- Designing MongoDB schemas with Mongoose
-- Implementing JWT authentication
-- Password hashing and authentication security
-- Middleware and protected routes
-- CRUD operations
-- Managing relationships between MongoDB collections
-- Frontend and backend integration
-- JavaScript Fetch API
-- Real-time communication using Socket.IO
-- WebSocket-based event handling
-- Room-based communication
-- Collaborative application architecture
-- Structuring a scalable full-stack project
-
----
-
-## 📌 Project Status
-
-**Frontend: Basic implementation completed / Integration and polishing ongoing**
-
-**Backend: Core API foundation implemented**
-
-**Authentication: Implemented**
-
-**Project & Task Management: Core functionality implemented**
-
-**Comments: Backend functionality implemented**
-
-**Notifications: Backend foundation implemented / UI integration pending**
-
-**Real-Time Collaboration: Socket.IO foundation implemented / End-to-end testing pending**
-
-**Advanced Features: Planned**
-
----
-
-## 📬 Contact
-
-If you like this project or would like to collaborate:
-
-- GitHub: https://github.com/abdurrah0006
-- LinkedIn: https://linkedin.com/in/abdurrah0006
-
----
-
-## ⭐ Give a Star
-
-If you find this project useful or interesting, consider giving the repository a ⭐.
+The Pages workflow publishes from `main`. [View the workflow](.github/workflows/pages.yml).
