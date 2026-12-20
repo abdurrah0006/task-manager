@@ -10,12 +10,12 @@ export function AuthProvider({ children }) {
   const [socket, setSocket] = useState(null);
 
   const signOut = useCallback(() => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("task-manager.token");
     setUser(null);
   }, []);
 
   const signIn = useCallback(({ token, user: nextUser }) => {
-    localStorage.setItem("token", token);
+    localStorage.setItem("task-manager.token", token);
     setUser(nextUser);
   }, []);
 
@@ -25,7 +25,7 @@ export function AuthProvider({ children }) {
     api
       .get("/auth/me")
       .then((data) => setUser(data.user))
-      .catch(() => localStorage.removeItem("token"))
+      .catch(() => localStorage.removeItem("task-manager.token"))
       .finally(() => setLoading(false));
   }, []);
 

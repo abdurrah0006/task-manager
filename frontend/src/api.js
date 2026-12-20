@@ -1,9 +1,9 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = window.demoOrigin;
 
 export const API_BASE = `${API_URL}/api`;
 export const SOCKET_URL = API_URL;
 
-export const getToken = () => localStorage.getItem("token");
+export const getToken = () => localStorage.getItem("task-manager.token");
 
 async function request(method, path, body) {
   const headers = {};
