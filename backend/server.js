@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 require("dotenv").config();
 
 const http = require("http");
@@ -24,7 +25,13 @@ app.use(express.json({ limit: "100kb" }));
 const server = http.createServer(app);
 app.set("io", initSockets(server, clientOrigins));
 
-app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/api/health", (_req, res) => {
+  const storage = process.env.STORAGE_MODE || "persistent";
+  const ready = mongoose.connection.readyState === 1;
+  res.set("Cache-Control", "no-store");
+  if (!ready) return res.status(503).json({ status: "unavailable", storage });
+  res.json({ status: "ok", storage });
+});
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/projects", require("./routes/projectRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
